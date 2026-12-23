@@ -133,9 +133,10 @@ section { padding: 88px 0; }
 }
 @media (min-width: 768px) { .header-inner { padding: 0 40px; } }
 .wordmark {
-  display: inline-flex; align-items: center; min-height: 44px; margin-right: auto;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto;
   font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none;
 }
+.wordmark-logo { display: block; width: 34px; height: 34px; border-radius: 50%; }
 .wordmark:hover { color: var(--ink); }
 .nav-desktop { display: none; }
 .glass, .nav-desktop, .icon-btn, .mobile-menu {
