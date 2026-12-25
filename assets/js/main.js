@@ -166,7 +166,8 @@
   root.classList.remove("anim");
   intro.from(".header-inner", { y: -24, opacity: 0, duration: 0.8 })
     .from(".status", { y: 16, opacity: 0, duration: 0.7 }, "-=0.5");
-  if (titleSplit) intro.from(titleSplit.chars, { yPercent: 110, duration: 1.1, stagger: 0.035, ease: "expo.out" }, "-=0.45");
+  if (titleSplit) intro.from(titleSplit.chars, { yPercent: 110, duration: 1.1, stagger: 0.035, ease: "expo.out",
+    onComplete: function () { titleSplit.revert(); } }, "-=0.45");
   else if (title) intro.from(title, { y: 40, opacity: 0, duration: 0.9 }, "-=0.45");
   intro.from(".hero-edu", { y: 24, opacity: 0, duration: 0.8 }, "-=0.75")
     .from(".hero-actions > *", { y: 20, opacity: 0, duration: 0.7, stagger: 0.08 }, "-=0.6")
@@ -187,6 +188,7 @@
     var s = splitLines(h, "words");
     gsap.from(s ? s.words : h, {
       yPercent: s ? 105 : 0, y: s ? 0 : 30, opacity: s ? 1 : 0, duration: 1, stagger: 0.06, ease: "expo.out",
+      onComplete: function () { if (s) s.revert(); },
       scrollTrigger: { trigger: h, start: "top 88%", once: true }
     });
   });
@@ -224,7 +226,9 @@
   if (contactTitle) {
     var cs = splitLines(contactTitle, "words,chars");
     if (cs) {
-      gsap.from(cs.chars, { yPercent: 110, duration: 1, stagger: 0.03, ease: "expo.out", scrollTrigger: { trigger: contactTitle, start: "top 85%", once: true } });
+      gsap.from(cs.chars, { yPercent: 110, duration: 1, stagger: 0.03, ease: "expo.out",
+        onComplete: function () { cs.revert(); },
+        scrollTrigger: { trigger: contactTitle, start: "top 85%", once: true } });
     }
   }
 
